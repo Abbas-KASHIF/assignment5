@@ -29,7 +29,7 @@ class Calculator:
                 if current_value == 0:
                     raise ValueError("Division by zero")
                 self.result = self.previous_value / current_value
-            self.current_input = str(self.result)
+            self.current_input = str(int(self.result)) if self.result.is_integer() else str(self.result)
             self.operation = None
             return self.result
         return self.result
@@ -42,4 +42,10 @@ class Calculator:
         return "0"
 
     def get_display(self):
-        return self.current_input if self.current_input else str(self.result)
+        if self.current_input:
+            return self.current_input
+        if self.operation:
+            return str(int(self.previous_value)) if self.previous_value.is_integer() else str(self.previous_value)
+        if self.result == 0:
+            return "0"
+        return str(int(self.result)) if self.result.is_integer() else str(self.result)

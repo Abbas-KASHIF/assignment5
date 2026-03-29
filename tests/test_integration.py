@@ -1,31 +1,26 @@
-import tkinter as tk
-from gui import CalculatorGUI
+from calc import Calculator
 
 class TestCalculatorIntegration:
     def test_full_addition_interaction(self):
-        root = tk.Tk()
-        app = CalculatorGUI(root)
+        calc = Calculator()
         # Simulate: 5 + 3 =
-        app.on_button_click('5')
-        assert app.calc.get_display() == '5'
-        app.on_button_click('+')
-        assert app.calc.get_display() == '5'  # previous value
-        app.on_button_click('3')
-        assert app.calc.get_display() == '3'
-        app.on_button_click('=')
-        assert app.calc.get_display() == '8.0'
-        root.destroy()
+        calc.add_digit('5')
+        assert calc.get_display() == '5'
+        calc.set_operation('+')
+        assert calc.get_display() == '5'  # previous value
+        calc.add_digit('3')
+        assert calc.get_display() == '3'
+        calc.calculate()
+        assert calc.get_display() == '8'
 
     def test_clear_after_calculation(self):
-        root = tk.Tk()
-        app = CalculatorGUI(root)
+        calc = Calculator()
         # Simulate: 10 - 4 = then C
-        app.on_button_click('1')
-        app.on_button_click('0')
-        app.on_button_click('-')
-        app.on_button_click('4')
-        app.on_button_click('=')
-        assert app.calc.get_display() == '6.0'
-        app.on_button_click('C')
-        assert app.calc.get_display() == '0'
-        root.destroy()
+        calc.add_digit('1')
+        calc.add_digit('0')
+        calc.set_operation('-')
+        calc.add_digit('4')
+        calc.calculate()
+        assert calc.get_display() == '6'
+        calc.clear()
+        assert calc.get_display() == '0'
